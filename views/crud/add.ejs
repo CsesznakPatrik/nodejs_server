@@ -1,0 +1,94 @@
+<%- include('../partials/header') %>
+<%- include('../partials/nav') %>
+
+<div class="container-lg p-3">
+
+    <% if(messages) { %>
+        <% messages.forEach(message=> { %>
+            <div class="alert alert-warning alert-dismissible fade show p-1" role="alert">
+                <div>
+                    <%= message %>
+                </div>
+
+                <button type="button" class="btn-close p-2" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        <% }); %>
+    <% } %>
+
+    <h2 class="text-center">Termékek</h2>
+
+    <form 
+        class="w-50 mx-auto my-2" method="POST" 
+        action="<%- isUpdate ? "/crud/update" : "/crud/add" %>"
+    >
+        <div class="form-group">
+            <label class="my-2">Terméknév</label>
+
+            <input 
+                type="text" 
+                class="form-control" 
+                name="name" 
+                id=""
+                placeholder="Írd be a terméknevet!"
+                value="<%- product.name ? product.name : "" %>"
+            >
+        </div>
+
+        <div class="form-group">
+            <label class="my-2">Kategória</label>
+
+            <input 
+                type="text" 
+                class="form-control" 
+                name="category" 
+                placeholder="Írd be a kategóriát!"
+                value="<%- product.category ? product.category : "" %>"
+            >
+        </div>
+
+        <div class="form-group">
+            <label class="my-2">Ár</label>
+
+            <input 
+                type="text" 
+                class="form-control" 
+                name="price" 
+                placeholder="Írd be az árat!"
+                value="<%- product.price ? product.price : "" %>"
+            >
+        </div>
+
+        <div class="form-group">
+            <label class="my-2">Raktáron</label>
+
+            <input 
+                type="text" 
+                class="form-control" 
+                name="stock" 
+                placeholder="Írd be a mennyiséget!"
+                value="<%- product.stock ? product.stock : "" %>"
+            >
+        </div>
+
+        <button type="button" class="btn btn-primary btn-sm my-3 mx-auto d-block">
+            <%- isUpdate ? "felülírás" : "felvitel" %>
+        </button>
+    </form>
+</div>
+
+<script>
+    async function sendData(url, method, data) {
+        try {
+            const response = await fetch(url, {
+                method:method,
+                body:data,
+                headers:{'Content-type':'application/json'}
+            });
+
+            const jsonData = await response.json();
+            console.log(jsonData);
+        } catch(err) {
+            console.log(err);
+        }
+    }
+</script>

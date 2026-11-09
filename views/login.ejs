@@ -1,0 +1,44 @@
+<%- include('partials/header') %>
+<%- include('partials/nav') %>
+
+<main class="container-lg text-center">
+    <h2>Login</h2>
+
+    <% if(message) { %>
+        <div class="alert alert-warning alert-dismissible fade show p-1" role="alert">
+            <div>
+                <%= message %>
+            </div>
+
+            <button type="button" class="btn-close p-2" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    <% } %>
+
+    <form class="w-25 mx-auto" method="POST" action="/auth/login">
+        <div class="form-group">
+            <label class="my-2">Felhasználónév</label>
+            <input 
+                type="text" 
+                class="form-control"
+                name="username"
+                placeholder="Írd be a felhasználónevedet!"
+                value="sanyi"
+            >
+        </div>
+
+        <div class="form-group">
+            <label class="my-2">Jelszó</label>
+            <input 
+                type="password" 
+                class="form-control" 
+                name="password"
+                placeholder="Írd be a jelszavadat!"
+                value="asdfasdf"
+            >
+        </div>
+
+        <button class="btn btn-sm btn-primary mt-3">
+            Bejelentkezés
+        </button>
+    </form>
+</main>
