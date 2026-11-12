@@ -9,12 +9,12 @@ import User from "../models/User.js";
 
 const authRoutes = express.Router();
 
-authRoutes.get("/register", async (_, res)=> {
-    res.render("register", { user:null, messages:null });
+authRoutes.get("/register", async (_, res) => {
+    res.render("register", { user: null, messages: null });
 });
 
-authRoutes.get("/login", async (_, res)=> {
-    res.render("login", { user:null, message:null });
+authRoutes.get("/login", async (_, res) => {
+    res.render("login", { user: null, message: null });
 });
 
 /*
@@ -46,16 +46,16 @@ authRoutes.post("/register", async (req, res) => {
         //ha az existingUser objektum nem null értékű
         //akkor küldönk valami hibaüzenetet
         if (existingUser) {
-            return res.render("register", {user:null, messages:["Már létezik ilyen felhasználó!"]});
+            return res.render("register", { user: null, messages: ["Már létezik ilyen felhasználó!"] });
         }
 
-        if(username.length < 4)
+        if (username.length < 4)
             messages.push("A felhasználónévnek legalább 4 karakteresnek kell lennie!");
-        if(password.length < 6)
+        if (password.length < 6)
             messages.push("A jelszónak legalább 6 karakteresnek kell lennie!");
 
-        if(messages.length !== 0) {
-            return res.render("register", {user:null, messages:messages});
+        if (messages.length !== 0) {
+            return res.render("register", { user: null, messages: messages });
         }
 
         //salt
@@ -74,7 +74,7 @@ authRoutes.post("/register", async (req, res) => {
         res.redirect("/auth/login");
     } catch (err) {
         console.log(err);
-        return res.render("register", {user:null, message:"Nem várt hiba történt. Próbáld meg később!"});
+        return res.render("register", { user: null, message: "Nem várt hiba történt. Próbáld meg később!" });
     }
 });
 
@@ -89,7 +89,7 @@ authRoutes.post("/login", async (req, res) => {
             értéket, és bemegyünk az ifbe.
         */
         if (!user) {
-            return res.render("login", { message:"Nem létezik ilyen felhasználó!", user:null })
+            return res.render("login", { message: "Nem létezik ilyen felhasználó!", user: null })
         }
 
         /*
@@ -99,7 +99,7 @@ authRoutes.post("/login", async (req, res) => {
         const isMatch = await bcrypt.compare(password, user.password);
 
         if (!isMatch) {
-            return res.render("login", { message:"Helytelen jelszó!", user:null })
+            return res.render("login", { message: "Helytelen jelszó!", user: null })
         }
 
         /*
@@ -119,8 +119,13 @@ authRoutes.post("/login", async (req, res) => {
         res.redirect("/");
     } catch (err) {
         console.log(err);
-        return res.render("register", {user:null, message:"Nem várt hiba történt. Próbáld meg később!"});
+        return res.render("register", { user: null, message: "Nem várt hiba történt. Próbáld meg később!" });
     }
+});
+
+authRoutes.get("/logout", async (req, res) => {
+    req.session.user = null;
+    res.redirect("/");
 });
 
 export default authRoutes;
