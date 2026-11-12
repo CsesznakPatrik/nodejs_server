@@ -1,5 +1,5 @@
 import express from "express";
-import { checkEmail, isString } from "../utils/utils.js";
+import { isString } from "../utils/utils.js";
 import Message from "../models/Message.js";
 
 const messageRouter = express.Router();
@@ -7,7 +7,7 @@ const messageRouter = express.Router();
 function checkErrors(message) {
     const nameIsString = isString(message.name);
     const messageIsString = isString(message.message);
-    const isValidEmail = checkEmail(message.email);
+    const isValidEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(message.email);
     const errors = [];
 
     if(!nameIsString) {
@@ -48,6 +48,12 @@ function checkErrors(message) {
     return errors;
 }
 
+messageRouter.get("/", (req, res) => {
+    const messages = req.session.messages || [];
+    req.session.messages = [];
+    res.render("messages", { messages });
+},);
+
 messageRouter.post("/add", async (req, res)=> {
     try {
         const errors = checkErrors(req.body);
@@ -64,9 +70,11 @@ messageRouter.post("/add", async (req, res)=> {
             status:"success"
         }];
 
-        res.status(201).redirect(`/messages/${newMessage.id}`);
+        res.status(201).redirect(`/messages`);
     } catch(err) {
         req.session.messages = ["Nem sikerült kézbesíteni az üzenetet. Kérem, próbálja meg később!"];
         res.status(500).redirect(`/messages`);
     }
 });
+
+export default messageRouter;

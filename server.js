@@ -7,28 +7,29 @@ import authRoutes from "./routes/auth.js";
 import indexRouter from "./routes/index.js";
 import connectDB from "./config/db.js";
 import crudRouter from "./routes/crud.js";
+import messageRouter from "./routes/messages.js";
 
 async function main() {
-    const port = process.env.PORT || 3000;
-    dotenv.config();
+  const port = process.env.PORT || 3000;
+  dotenv.config();
 
-    await connectDB();
+  await connectDB();
 
-    const app = express();
-    const __filename = fileURLToPath(import.meta.url);
-    const __dirname = path.dirname(__filename);
+  const app = express();
+  const __filename = fileURLToPath(import.meta.url);
+  const __dirname = path.dirname(__filename);
 
-    /*
+  /*
         A middleware egy kód, objektum, kódrészlet, függvényt, stb...
         ami a HTTP kérés és válasz közé ékelődik be.
     */
-    //lehetővé teszi az URL kódolt adatok fogadását a bodyból
-    //?kulcs=érték&kulcs2=érték2
-    //{extended:true} -> beágyazott adatokat is tud fogadni (objketumban objektum)
-    app.use(express.urlencoded({ extended: true }));
-    app.use(express.json());
+  //lehetővé teszi az URL kódolt adatok fogadását a bodyból
+  //?kulcs=érték&kulcs2=érték2
+  //{extended:true} -> beágyazott adatokat is tud fogadni (objketumban objektum)
+  app.use(express.urlencoded({ extended: true }));
+  app.use(express.json());
 
-    /*
+  /*
         resave -> ha true, és nem változik a session, akkor is elmenti újra és újra
         saveUninitialized -> amíg még nem írtunk semmit sem a sessionbe
             (még nem volt bejelentkezés vagy más esemény), akkor nem menjtük el,
@@ -40,28 +41,28 @@ async function main() {
             - használhatunk REDIST
     */
 
-    app.use(session({
-        secret: process.env.SESSION_SECRET || "secretKey",
-        resave: false,
-        saveUninitialized: false
-    }));
+  app.use(
+    session({
+      secret: process.env.SESSION_SECRET || "secretKey",
+      resave: false,
+      saveUninitialized: false,
+    }),
+  );
 
-    app.set('view engine', 'ejs');
-    /*
+  app.set("view engine", "ejs");
+  /*
         Ezzel tesszük lehetővé, hogy a statikus ejs 
         fájlokhoz hozzáférjen a rendszer.
         Különben sima url-ként (API endpointként)
         fog tekinteni mindenre a backend rendszer.
     */
 
-    app.set('views', path.join(__dirname, 'views'));
-    app.use("/auth", authRoutes);
-    app.use("/", indexRouter);
-    app.use("/crud", crudRouter);
-
-    app.listen(
-        port, console.log(`The app is listening to on port ${port}`)
-    );
+  app.set("views", path.join(__dirname, "views"));
+  app.use("/auth", authRoutes);
+  app.use("/", indexRouter);
+  app.use("/crud", crudRouter);
+  app.use("/messages", messageRouter);
+  app.listen(port, console.log(`The app is listening to on port ${port}`));
 }
 
 main();

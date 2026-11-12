@@ -79,7 +79,7 @@ function checkErrors(name, category, price, stock) {
     return errors;
 }
 
-crudRouter.get("/", async (req, res) => {
+crudRouter.get("/crud", async (req, res) => {
     const products = await getProducts();
 
     const ejsObj = {
