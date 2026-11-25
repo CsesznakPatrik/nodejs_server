@@ -1,0 +1,47 @@
+<%- include('../partials/header') %>
+<%- include('../partials/nav') %>
+
+<div class="container-lg p-3">
+
+    <%- include('../partials/messages') %>
+
+    <h2 class="text-center">Termékek</h2>
+
+    <form 
+        class="w-50 mx-auto my-2" 
+        method="POST" 
+        action="/feedbacks/add"
+    >
+        <div class="form-group">
+            <label class="my-2">Név</label>
+
+            <input 
+                type="text" 
+                class="form-control" 
+                name="name"
+                placeholder="Írd be a nevedet!"
+            >
+        </div>
+
+        <div class="form-group">
+            <label class="my-2">Email</label>
+
+            <input 
+                type="text" 
+                class="form-control" 
+                name="email" 
+                placeholder="Írd be az email címedet!"
+            >
+        </div>
+
+        <div class="form-group">
+            <label class="my-2">Üzenet</label>
+
+            <textarea class="form-control"  name="message"></textarea>
+        </div>
+
+        <button class="btn btn-primary btn-sm my-3 mx-auto d-block">
+           Küldés
+        </button>
+    </form>
+</div>

@@ -3,24 +3,17 @@
 
 <div class="container-lg p-3">
 
-    <% if(messages) { %>
-        <% messages.forEach(message=> { %>
-            <div class="alert alert-warning alert-dismissible fade show p-1" role="alert">
-                <div>
-                    <%= message %>
-                </div>
+    <h2 class="text-center">Termék</h2>
 
-                <button type="button" class="btn-close p-2" data-bs-dismiss="alert" aria-label="Close"></button>
-            </div>
-        <% }); %>
-    <% } %>
-
-    <h2 class="text-center">Termékek</h2>
+    <%- include('../partials/messages') %>
 
     <form 
-        class="w-50 mx-auto my-2" method="POST" 
-        action="<%- isUpdate ? "/crud/update" : "/crud/add" %>"
+        class="w-50 mx-auto my-2" 
+        method="POST" 
+        action="<%- actionUrl %>"
     >
+        <input type="hidden" name="_method" value="<%- isUpdate ? "PUT" : "POST" %>">
+
         <div class="form-group">
             <label class="my-2">Terméknév</label>
 
@@ -70,25 +63,8 @@
             >
         </div>
 
-        <button type="button" class="btn btn-primary btn-sm my-3 mx-auto d-block">
+        <button class="btn btn-primary btn-sm my-3 mx-auto d-block">
             <%- isUpdate ? "felülírás" : "felvitel" %>
         </button>
     </form>
 </div>
-
-<script>
-    async function sendData(url, method, data) {
-        try {
-            const response = await fetch(url, {
-                method:method,
-                body:data,
-                headers:{'Content-type':'application/json'}
-            });
-
-            const jsonData = await response.json();
-            console.log(jsonData);
-        } catch(err) {
-            console.log(err);
-        }
-    }
-</script>

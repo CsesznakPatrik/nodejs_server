@@ -3,8 +3,8 @@ import Product from "../models/Product.js";
 import { ensureAdmin } from "../middleware/auth.js";
 import { isNumeric, isString } from "../utils/utils.js";
 
-const crudRouter = express.Router();
-crudRouter.use(ensureAdmin);
+const productsRouter = express.Router();
+productsRouter.use(ensureAdmin);
 
 async function getProducts() {
     const products = await Product.find();
@@ -79,7 +79,7 @@ function checkErrors(name, category, price, stock) {
     return errors;
 }
 
-crudRouter.get("/crud", async (req, res) => {
+productsRouter.get("/", async (req, res) => {
     const products = await getProducts();
 
     const ejsObj = {
@@ -88,26 +88,26 @@ crudRouter.get("/crud", async (req, res) => {
         messages:req.session.messages
     };
 
-    delete req.session.messages;
+    req.session.messages = [];
 
-    res.render("crud/list", ejsObj);
+    res.render("crud/list_products", ejsObj);
 });
 
-crudRouter.get("/add", async (req, res) => {
+productsRouter.get("/add", async (req, res) => {
     const ejsObj = {
         user: req.session.user,
         messages: req.session.messages,
         product: {},
         isUpdate: false,
-        actionUrl: "/crud/add"
+        actionUrl: "/crud/add_product"
     };
 
     req.session.messages = [];
 
-    res.render("crud/add", ejsObj);
+    res.render("crud/add_product", ejsObj);
 });
 
-crudRouter.get("/update/:id", async (req, res) => {
+productsRouter.get("/update/:id", async (req, res) => {
     try {
         const id = req.params.id;
         const product = await Product.findById(id);
@@ -122,13 +122,13 @@ crudRouter.get("/update/:id", async (req, res) => {
 
         req.session.messages = [];
 
-        res.render("crud/add", ejsObj);
+        res.render("crud/add_product", ejsObj);
     } catch (err) {
         res.redirect("/crud");
     }
 });
 
-crudRouter.post("/add", async (req, res) => {
+productsRouter.post("/add", async (req, res) => {
     try {
         const { name, category, price, stock } = req.body;
 
@@ -148,16 +148,16 @@ crudRouter.post("/add", async (req, res) => {
             status:"success"
         }];
 
-        res.redirect(`/crud/update/${newProduct.id}`);
+        res.redirect(`/crud/update_product/${newProduct.id}`);
     } catch (err) {
         console.log(err);
 
         req.session.messages = ["Hiba történt. Kérem, próbálja meg később!"];
-        res.status(500).redirect(`/crud/update/${newProduct.id}`);
+        res.status(500).redirect(`/crud/update_product/${newProduct.id}`);
     }
 });
 
-crudRouter.put("/update/:id", async (req, res) => {
+productsRouter.put("/update/:id", async (req, res) => {
     const productID = req.params.id;
 
     try {
@@ -180,15 +180,15 @@ crudRouter.put("/update/:id", async (req, res) => {
             status:"success"
         }];
 
-        res.redirect(`/crud/update/${productID}`);
+        res.redirect(`/crud/update_product/${productID}`);
     } catch (err) {
         console.log(err);
         req.session.messages = ["Hiba történt. Kérem, próbálja meg később!"];
-        res.status(500).redirect(`/crud/update/${productID}`);
+        res.status(500).redirect(`/crud/update_product/${productID}`);
     }
 });
 
-crudRouter.delete("/delete/:id", async (req, res) => {
+productsRouter.delete("/delete/:id", async (req, res) => {
     try {
         await Product.findByIdAndDelete(req.params.id);
 
@@ -197,12 +197,12 @@ crudRouter.delete("/delete/:id", async (req, res) => {
             status:"success"
         }];
 
-        res.status(201).redirect("/crud");
+        res.status(201).redirect("/products");
     } catch (err) {
         console.log(err);
         req.session.messages = ["A törlés meghiúsult. Kérem, próbálja meg később!"];
-        res.status(500).redirect("/crud");
+        res.status(500).redirect("/products");
     }
 });
 
-export default crudRouter;
+export default productsRouter;

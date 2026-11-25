@@ -1,0 +1,11 @@
+<% if(messages) { %>
+    <% messages.forEach(msg=> { %>
+        <div class="alert alert-<%- msg.status %> alert-dismissible fade show p-1 my-2" role="alert">
+            <div>
+                <%= msg.message %>
+            </div>
+
+            <button type="button" class="btn-close p-2" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    <% }); %>
+<% } %>

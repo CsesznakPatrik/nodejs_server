@@ -11,7 +11,7 @@ const userSchema = new mongoose.Schema({
     password: { type: String, required: true },
     role: {
         type: String,
-        enum: ['visitor', 'registered', 'admin'],
+        enum: ['visitor', 'user', 'admin'],
         default: 'registered'
     }
 }, { timestamps: true });

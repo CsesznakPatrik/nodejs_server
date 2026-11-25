@@ -5,9 +5,11 @@
     <div>
         <h2>Termékek</h2>
 
-        <a href="/crud/add">
+        <a href="/products/add">
             <button class="btn btn-primary btn-md">Új termék felvitele</button>
         </a>
+
+        <%- include('../partials/messages') %>
 
         <div class="modal fade" id="deleteModal">
             <div class="modal-dialog modal-dialog-centered">
@@ -26,7 +28,9 @@
                             Mégse
                         </button>
 
-                        <form method="POST" id="deleteForm" action="/crud/delete">
+                        <form method="POST" id="deleteForm" action="/crud/delete/">
+                            <input type="hidden" name="_method" value="DELETE">
+
                             <button class="btn btn-danger">
                                 Törlés
                             </button>
@@ -56,17 +60,16 @@
                         <div class="row py-2">
                             <div class="col-6 d-flex justify-content-center">
                                 <button 
-                                    class="btn btn-sm btn-danger" 
+                                    class="btn btn-sm btn-danger delete-btn" 
                                     data-bs-toggle="modal" 
                                     data-bs-target="#deleteModal"
-                                    id="deleteBtn"
                                     product-id="<%- p.id %>"
                                 >
                                     Törlés
                                 </button>
                             </div>
                             <div class="col-6 d-flex justify-content-center">
-                                <a href="/crud/update/<%- p.id %>">
+                                <a href="/products/update/<%- p.id %>">
                                     <button class="btn btn-sm btn-primary">
                                         Megnyitás
                                     </button>
@@ -83,12 +86,13 @@
 </div>
 
 <script>
-    const deleteBtn = document.querySelector("#deleteBtn");
+    const deleteBtns = document.querySelectorAll(".delete-btn");
     const deleteForm = document.querySelector("#deleteForm");
 
-    deleteBtn.addEventListener("click", function() {
-        const productId = deleteBtn.getAttribute("product-id");
-        deleteForm.action = `/crud/delete/${productId}`;
-    });
-
+    for(const deleteBtn of deleteBtns) {
+        deleteBtn.addEventListener("click", function() {
+            const productId = deleteBtn.getAttribute("product-id");
+            deleteForm.action = `/crud/delete/${productId}`;
+        });
+    }
 </script>

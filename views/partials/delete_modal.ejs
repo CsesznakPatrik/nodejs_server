@@ -1,0 +1,28 @@
+        <div class="modal fade" id="deleteModal">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Törlés megerősítése</h5>
+                        <button class="btn-close" data-bs-dismiss="modal" aria-label="Bezárás"></button>
+                    </div>
+
+                    <div class="modal-body" id="modalBody">
+                        Biztosan letörlöd az elemet?
+                    </div>
+
+                    <div class="modal-footer">
+                        <button class="btn btn-secondary" data-bs-dismiss="modal">
+                            Mégse
+                        </button>
+
+                        <form method="POST" id="deleteForm">
+                            <input type="hidden" name="_method" value="DELETE">
+
+                            <button class="btn btn-danger">
+                                Törlés
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>

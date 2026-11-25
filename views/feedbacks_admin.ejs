@@ -1,0 +1,31 @@
+<%- include('partials/header') %>
+<%- include('partials/nav') %>
+
+<div class="container-lg p-3">
+    <%- include('partials/messages') %>
+
+    <% if(user && user.role !== "admin") { %>
+        <a href="/feedbacks/add">
+            <button class="btn btn-primary btn-md">Új üzenet</button>
+        </a>
+    <% } %>
+
+    <% feedbacks.forEach(fb => { %>
+        <div class="bg-light border p-2 my-2">
+            <div class="row py-2">
+                <div class="col-sm-6">
+                    <b><%- fb.name %></b>
+                </div>
+                <div class="col-sm-6">
+                    <b><%- fb.email %></b>
+                </div>
+            </div>
+
+            <%- fb.message.replace('\n', '<br>') %>
+
+            <div>
+                <b>elküldve: <%- fb.createdAt.toLocaleString() %></b>
+            </div>
+        </div>
+    <% }); %>
+</div>
