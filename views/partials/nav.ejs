@@ -13,28 +13,28 @@
 
                 <% if(user && user.role === 'admin') { %>
                     <li class="nav-item">
-                        <a class="nav-link" href="categories">Kategóriák</a>
+                        <a class="nav-link" href="/categories">Kategóriák</a>
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="products">Termékek</a>
+                        <a class="nav-link" href="/products">Termékek</a>
                     </li>
                 <% } %>
 
                 <% if (user) { %>
                     <li class="nav-item">
-                        <a class="nav-link" href="feedbacks/messages">Üzenetek</a>
+                        <a class="nav-link" href="/feedbacks/messages">Üzenetek</a>
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="auth/logout">Kijelentkezés</a>
+                        <a class="nav-link" href="/auth/logout">Kijelentkezés</a>
                     </li>
                 <% } else { %>
                     <li class="nav-item">
-                        <a class="nav-link" href="auth/login">Bejelentkezés</a>
+                        <a class="nav-link" href="/auth/login">Bejelentkezés</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="auth/register">Regisztráció</a>
+                        <a class="nav-link" href="/auth/register">Regisztráció</a>
                     </li>
                 <% } %>
             </ul>
