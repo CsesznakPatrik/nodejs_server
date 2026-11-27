@@ -128,32 +128,32 @@ productsRouter.get("/update/:id", async (req, res) => {
     }
 });
 
-productsRouter.post("/add", async (req, res) => {
+productsRouter.post("/add_product", async (req, res) => {
     try {
         const { name, category, price, stock } = req.body;
 
-        const errors = checkErrors(
-            name, category,
-            price, stock
-        );
+        const errors = checkErrors(name, category, price, stock);
 
         if (errors.length > 0) {
             req.session.messages = errors;
-            return res.status(400).redirect("/crud/add");
+            return res.status(400).redirect("/products/add");
         }
 
         const newProduct = await Product.create({ name, category, price, stock });
         req.session.messages = [{
-            message:"Sikeres felvitel!",
-            status:"success"
+            message: "Sikeres felvitel!",
+            status: "success"
         }];
 
-        res.redirect(`/crud/update_product/${newProduct.id}`);
+        res.redirect(`/products/update/${newProduct.id}`);
     } catch (err) {
         console.log(err);
 
-        req.session.messages = ["Hiba történt. Kérem, próbálja meg később!"];
-        res.status(500).redirect(`/crud/update_product/${newProduct.id}`);
+        req.session.messages = [{
+            message: "Hiba történt. Kérem, próbálja meg később!",
+            status: "danger"
+        }];
+        res.status(500).redirect("/products/add");
     }
 });
 
