@@ -4,7 +4,6 @@ import Feedback from "../models/Feedback.js";
 import { ensureAuthenticated } from "../middleware/auth.js";
 
 const feedbackRouter = express.Router();
-feedbackRouter.use(ensureAuthenticated);
 
 function checkErrors(feedback) {
     const nameIsString = isString(feedback.name);
