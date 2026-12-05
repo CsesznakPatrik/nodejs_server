@@ -55,6 +55,12 @@ async function main() {
         resave: false,
         saveUninitialized: false
     }));
+      app.use((req, res, next) => {
+    res.locals.user = req.session?.user || null;
+    res.locals.messages = req.session?.messages || [];
+    req.session.messages = [];
+    next();
+});
 
     app.set('view engine', 'ejs');
     /*
@@ -70,7 +76,7 @@ async function main() {
     app.use("/products", productsRouter);
     app.use("/feedbacks", feedbackRouter);
     app.use("/categories", categoriesRouter);
-
+  
     app.listen(
         port, console.log(`The app is listening to on port ${port}`)
     );

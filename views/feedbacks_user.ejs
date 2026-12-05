@@ -4,7 +4,7 @@
 <div class="container-lg p-3">
     <%- include('partials/messages') %>
 
-    <% if(user.role !== "admin") { %>
+    <% if(user.role != "admin") { %>
         <a href="/feedbacks/add">
             <button class="btn btn-primary btn-md">Új üzenet</button>
         </a>
