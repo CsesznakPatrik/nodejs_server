@@ -10,6 +10,7 @@ import methodOverride from "method-override";
 import feedbackRouter from "./routes/feedback.js";
 import productsRouter from "./routes/products.js";
 import categoriesRouter from "./routes/categories.js";
+import databaseRouter from "./routes/database.js";
 
 async function main() {
     const port = process.env.PORT || 3000;
@@ -76,7 +77,7 @@ async function main() {
     app.use("/products", productsRouter);
     app.use("/feedbacks", feedbackRouter);
     app.use("/categories", categoriesRouter);
-  
+    app.use("/database", databaseRouter);
     app.listen(
         port, console.log(`The app is listening to on port ${port}`)
     );
