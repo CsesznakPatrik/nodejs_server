@@ -1,7 +1,71 @@
 <%- include('partials/header') %>
 <%- include('partials/nav') %>
 
-<main class="container-md p-4">
-    <h1>Főoldal</h1>
-    <h2>Web2 beadandó - Node.js & MongoDB</h2>
+<main class="container-lg py-4">
+    <%- include('partials/messages') %>
+
+    <section class="p-4 p-md-5 mb-4 bg-light border rounded-3">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-8">
+                <span class="badge text-bg-primary mb-2">2011-es tavaszi szezon</span>
+                <h1 class="display-6 fw-bold mb-3">Tavaszi utazások – Napfényes pihenés, gondtalan szervezés</h1>
+                <p class="lead text-secondary mb-4">
+                    Utazási irodánk gondosan válogatott tengerparti és városi tavaszi ajánlatokkal várja az érdeklődőket.
+                    Átlátható indulási időpontokkal, ellenőrzött szállodákkal és személyre szabott ügyfélszolgálattal segítünk megtalálni a legmegfelelőbb utat.
+                </p>
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="/database" class="btn btn-primary btn-lg px-4">Ajánlatok böngészése</a>
+                    <a href="/feedbacks/add" class="btn btn-outline-secondary btn-lg px-4">Kapcsolatfelvétel</a>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <h2 class="h6 text-uppercase text-muted mb-3">Röviden rólunk</h2>
+                        <ul class="list-unstyled mb-0 vstack gap-2 small">
+                            <li><strong>Kínálat:</strong> 12 válogatott szálloda, 4 népszerű úti cél</li>
+                            <li><strong>Ellátás:</strong> Félpanziós és teljes ellátásos csomagok</li>
+                            <li><strong>Időtartam:</strong> Rugalmas, többnapos tavaszi turnusok</li>
+                            <li><strong>Ügyféltér:</strong> Gyors üzenetküldés és naprakész adatbázis</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="row g-3">
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <h2 class="h6 fw-bold">Ellenőrzött szállodák</h2>
+                    <p class="text-muted small mb-0">
+                        1-5 csillagos besorolású partnereinknél előre látható a tengerpart és a repülőtér távolsága.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <h2 class="h6 fw-bold">Átlátható árak</h2>
+                    <p class="text-muted small mb-0">
+                        Egy főre vetített, egyértelmű forintárakkal és fix indulási dátumokkal tervezhetsz előre.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <h2 class="h6 fw-bold">Közvetlen ügyintézés</h2>
+                    <p class="text-muted small mb-0">
+                        Kérdésed vagy egyedi kérésed van? Írj üzenetet a Kapcsolat oldalon, és hamarosan válaszolunk.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
 </main>
+
