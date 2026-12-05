@@ -12,7 +12,7 @@ const userSchema = new mongoose.Schema({
     role: {
         type: String,
         enum: ['visitor', 'user', 'admin'],
-        default: 'registered'
+        default: 'visitor'
     }
 }, { timestamps: true });
 
